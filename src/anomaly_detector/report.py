@@ -209,6 +209,14 @@ def run(results: Path, reports: Path) -> Path:
     w("## Limitations and honest notes\n")
     w("- **The 0.70 precision target is not met at 5 pages/team/day.** It is approached only at tighter budgets "
       "(see the budget table), at the cost of recall.")
+    ac = sysr["A_with_cap"]["pooled"]
+    fa, fc = smd["fold_spread"]["A_with_cap"], smd["fold_spread"]["C_full"]
+    w(f"- **Where C's gain comes from.** On the headline split, the baseline score under the same hard cap reaches "
+      f"precision {f(ac['precision'])} / recall {f(ac['recall'])} vs C's {f(c['precision'])} / {f(c['recall'])}, so the "
+      f"IsolationForest blend adds little there; grouping is what lifts V-measure ({f(ac['grouping']['v_measure'])} → "
+      f"{f(c['grouping']['v_measure'])}). Across the 3 folds × 3 teams C is ahead: precision "
+      f"{f(fc['precision']['mean'])} vs {f(fa['precision']['mean'])}, recall {f(fc['recall']['mean'])} vs "
+      f"{f(fa['recall']['mean'])}.")
     w("- SMD has no timestamps; the day-of-week/hour clock is synthetic (train starts on a Monday at 00:00). "
       "Seasonality is therefore consistent within a machine but not true wall-clock.")
     w("- SMD labels cover only the test half (16–20 days per machine). The whole 33–40-day timeline is streamed "

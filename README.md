@@ -40,10 +40,14 @@ Needs Python ≥ 3.10 with numpy, pandas, scikit-learn, scipy, matplotlib (no to
 |---|---|---|---|---|---|
 | A. seasonal baseline, naive paging | 0.16 | 0.62 | 3 min | 0.75 | 141 (no cap) |
 | B. IsolationForest residual, naive paging | 0.05 | 0.19 | 3.5 min | 0.43 | 108 (no cap) |
+| A with the same hard cap (fairness check) | 0.32 | 0.28 | 4 min | 0.75 | 5 |
 | **C. full system** | **0.31** | 0.29 | **4 min** | **0.98** | **5** |
 
 Targets: precision ≥ 0.70 **not met** (0.31; spread over folds × teams 0.24–0.62; 0.66 at 1 page/team/day),
-median delay ≤ 5 min met, grouping V-measure ≥ 0.80 met, hard budget never exceeded. Full tables,
+median delay ≤ 5 min met, grouping V-measure ≥ 0.80 met, hard budget never exceeded.
+On this split most of C's precision gain over A comes from the hard cap itself (A with the cap is level
+with C); grouping is what lifts V-measure. Over 3 time folds × 3 teams C leads A-with-cap
+(precision 0.42 vs 0.35, recall 0.40 vs 0.33). Numbers in this table are copied from the generated report. Full tables,
 fold spread, budget curve, NAB, label check, demo and limitations: [reports/REPORT.md](reports/REPORT.md).
 
 Design and every judgment call: [SPEC.md](SPEC.md), [GRILL.md](GRILL.md), [NOTES.md](NOTES.md).

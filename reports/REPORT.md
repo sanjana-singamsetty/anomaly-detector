@@ -191,6 +191,7 @@ RESULT: CAUGHT at +40 sigma (smallest magnitude that pages at this budget)
 ## Limitations and honest notes
 
 - **The 0.70 precision target is not met at 5 pages/team/day.** It is approached only at tighter budgets (see the budget table), at the cost of recall.
+- **Where C's gain comes from.** On the headline split, the baseline score under the same hard cap reaches precision 0.32 / recall 0.28 vs C's 0.31 / 0.29, so the IsolationForest blend adds little there; grouping is what lifts V-measure (0.75 → 0.98). Across the 3 folds × 3 teams C is ahead: precision 0.42 vs 0.35, recall 0.40 vs 0.33.
 - SMD has no timestamps; the day-of-week/hour clock is synthetic (train starts on a Monday at 00:00). Seasonality is therefore consistent within a machine but not true wall-clock.
 - SMD labels cover only the test half (16–20 days per machine). The whole 33–40-day timeline is streamed (train half to fit, test half to page), and only the labeled score period is evaluated.
 - SMD test halves drift from their train halves; thresholds set on the tune period overshoot the budget in the score period without the hard cap, and the cap then suppresses incidents first-come-first-served.
