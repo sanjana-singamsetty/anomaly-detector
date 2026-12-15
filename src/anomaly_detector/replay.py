@@ -28,6 +28,7 @@ SYSTEMS = {
     "B_residual": (1.0, 0, False),
     "C_full": ("tuned", "tuned", True),
     "C_no_grouping": ("tuned", 0, True),
+    "A_with_cap": (0.0, 0, True),  # fairness check: baseline score under the same hard cap
 }
 
 

@@ -9,6 +9,7 @@ SYS_LABEL = {
     "B_residual": "B. Residual model (IsolationForest, naive paging)",
     "C_full": "C. Full system (combined score, grouping, hard cap)",
     "C_no_grouping": "C without grouping (ablation)",
+    "A_with_cap": "A with the same hard cap (fairness check)",
 }
 
 
@@ -88,7 +89,8 @@ def run(results: Path, reports: Path) -> Path:
     tw, tg = head["tuned"]["w"], head["tuned"]["gap"]
     w(f"Tuned on the tune period only: w = {tw} (S = w·z_IF + (1−w)·mean top-3 |z|), G = {tg} min. "
       "Systems A and B have no cap, so their thresholds (set on the tune period to ≤ budget) overshoot in the "
-      "score period; that overshoot is the point of the hard cap.\n")
+      "score period; that overshoot is the point of the hard cap. A's higher recall is bought with those extra "
+      "pages; the 'A with the same hard cap' row is the like-for-like comparison.\n")
     w("### Targets vs measured (System C)\n")
     w("| Target | Goal | Measured | Result |")
     w("|---|---|---|---|")

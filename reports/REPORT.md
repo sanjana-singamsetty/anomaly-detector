@@ -14,8 +14,9 @@ Server Machine Dataset (SMD): 28 machines × 38 metrics at 1-minute steps, 327 l
 | B. Residual model (IsolationForest, naive paging) | 16.23 | 108 | 0.05 | 0.19 | 3.5 | 30.5 | 0.43 | 1.00 | 0.27 | 0 |
 | C. Full system (combined score, grouping, hard cap) | 4.04 | 5 | 0.31 | 0.29 | 4.0 | 23.5 | 0.98 | 0.99 | 0.97 | 297 |
 | C without grouping (ablation) | 3.78 | 5 | 0.32 | 0.28 | 3.0 | 8.2 | 0.79 | 1.00 | 0.66 | 638 |
+| A with the same hard cap (fairness check) | 3.82 | 5 | 0.32 | 0.28 | 4.0 | 41.0 | 0.75 | 0.99 | 0.61 | 636 |
 
-Tuned on the tune period only: w = 0.5 (S = w·z_IF + (1−w)·mean top-3 |z|), G = 30 min. Systems A and B have no cap, so their thresholds (set on the tune period to ≤ budget) overshoot in the score period; that overshoot is the point of the hard cap.
+Tuned on the tune period only: w = 0.5 (S = w·z_IF + (1−w)·mean top-3 |z|), G = 30 min. Systems A and B have no cap, so their thresholds (set on the tune period to ≤ budget) overshoot in the score period; that overshoot is the point of the hard cap. A's higher recall is bought with those extra pages; the 'A with the same hard cap' row is the like-for-like comparison.
 
 ### Targets vs measured (System C)
 
@@ -46,6 +47,7 @@ Three expanding-window folds (tune [0,30%) → score [30,53%), tune [0,53%) → 
 | B. Residual model (IsolationForest, naive paging) | 0.06 [0.02, 0.12] | 0.18 [0.04, 0.31] | 10.6 [0.0, 35.0] | 0.62 [0.00, 1.00] |
 | C. Full system (combined score, grouping, hard cap) | 0.42 [0.24, 0.62] | 0.40 [0.26, 0.53] | 6.2 [0.0, 34.5] | 0.96 [0.92, 1.00] |
 | C without grouping (ablation) | 0.34 [0.06, 0.61] | 0.34 [0.07, 0.50] | 8.9 [0.0, 33.5] | 0.80 [0.20, 1.00] |
+| A with the same hard cap (fairness check) | 0.35 [0.11, 0.67] | 0.33 [0.14, 0.50] | 11.9 [0.5, 50.0] | 0.81 [0.21, 0.98] |
 
 | Fold | tuned w | tuned G | C precision | C recall | C median delay | C V-measure |
 |---|---|---|---|---|---|---|
@@ -57,22 +59,22 @@ Three expanding-window folds (tune [0,30%) → score [30,53%), tune [0,53%) → 
 
 ![precision vs budget](figures/precision_vs_budget.png)
 
-| budget/team/day | A_baseline prec / recall | B_residual prec / recall | C_full prec / recall | C_no_grouping prec / recall |
-|---|---|---|---|---|
-| 1 | 0.18 / 0.35 | 0.07 / 0.09 | 0.66 / 0.13 | 0.80 / 0.13 |
-| 2 | 0.19 / 0.44 | 0.05 / 0.10 | 0.55 / 0.20 | 0.51 / 0.20 |
-| 3 | 0.13 / 0.50 | 0.07 / 0.17 | 0.45 / 0.25 | 0.40 / 0.22 |
-| 5 | 0.16 / 0.62 | 0.05 / 0.19 | 0.31 / 0.29 | 0.32 / 0.28 |
-| 8 | 0.13 / 0.70 | 0.04 / 0.21 | 0.21 / 0.32 | 0.24 / 0.35 |
-| 10 | 0.12 / 0.71 | 0.04 / 0.22 | 0.13 / 0.26 | 0.16 / 0.30 |
+| budget/team/day | A_baseline prec / recall | B_residual prec / recall | C_full prec / recall | C_no_grouping prec / recall | A_with_cap prec / recall |
+|---|---|---|---|---|---|
+| 1 | 0.18 / 0.35 | 0.07 / 0.09 | 0.66 / 0.13 | 0.80 / 0.13 | 0.61 / 0.13 |
+| 2 | 0.19 / 0.44 | 0.05 / 0.10 | 0.55 / 0.20 | 0.51 / 0.20 | 0.47 / 0.17 |
+| 3 | 0.13 / 0.50 | 0.07 / 0.17 | 0.45 / 0.25 | 0.40 / 0.22 | 0.37 / 0.20 |
+| 5 | 0.16 / 0.62 | 0.05 / 0.19 | 0.31 / 0.29 | 0.32 / 0.28 | 0.32 / 0.28 |
+| 8 | 0.13 / 0.70 | 0.04 / 0.21 | 0.21 / 0.32 | 0.24 / 0.35 | 0.24 / 0.34 |
+| 10 | 0.12 / 0.71 | 0.04 / 0.22 | 0.13 / 0.26 | 0.16 / 0.30 | 0.18 / 0.33 |
 
 ## Other budget owners at 5 pages/day
 
-| Scope | A_baseline prec / recall | B_residual prec / recall | C_full prec / recall | C_no_grouping prec / recall |
-|---|---|---|---|---|
-| team (headline) | 0.16 / 0.62 | 0.05 / 0.19 | 0.31 / 0.29 | 0.32 / 0.28 |
-| machine | 0.04 / 0.83 | 0.02 / 0.61 | 0.07 / 0.36 | 0.09 / 0.48 |
-| fleet | 0.17 / 0.42 | 0.05 / 0.10 | 0.59 / 0.21 | 0.53 / 0.18 |
+| Scope | A_baseline prec / recall | B_residual prec / recall | C_full prec / recall | C_no_grouping prec / recall | A_with_cap prec / recall |
+|---|---|---|---|---|---|
+| team (headline) | 0.16 / 0.62 | 0.05 / 0.19 | 0.31 / 0.29 | 0.32 / 0.28 | 0.32 / 0.28 |
+| machine | 0.04 / 0.83 | 0.02 / 0.61 | 0.07 / 0.36 | 0.09 / 0.48 | 0.10 / 0.50 |
+| fleet | 0.17 / 0.42 | 0.05 / 0.10 | 0.59 / 0.21 | 0.53 / 0.18 | 0.40 / 0.14 |
 
 Per machine, 5 pages/day is far more than the ~0.66 incidents per machine-day, so precision is capped low; for the whole fleet, 5/day is far fewer than the incidents, so precision rises and recall falls.
 
