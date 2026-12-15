@@ -1,0 +1,1393 @@
+{
+ "budget_per_series_day": 1,
+ "fit_frac": 0.4,
+ "gap_steps_C": 6,
+ "n_series": 21,
+ "pooled": {
+  "A_baseline": {
+   "pages": 1742,
+   "tp": 22,
+   "precision": 0.012629161882893225,
+   "detected": 22,
+   "windows": 27,
+   "recall": 0.8148148148148148,
+   "pages_per_series_day": 4.036051064618521,
+   "delay_from_window_start_min": {
+    "median": 335.5,
+    "p75": 503.75,
+    "n": 22
+   },
+   "delay_from_label_min": {
+    "median": -191.0,
+    "p75": -10.5,
+    "n": 22
+   }
+  },
+  "C_univariate": {
+   "pages": 243,
+   "tp": 19,
+   "precision": 0.07818930041152264,
+   "detected": 19,
+   "windows": 27,
+   "recall": 0.7037037037037037,
+   "pages_per_series_day": 0.5630082713560853,
+   "delay_from_window_start_min": {
+    "median": 498.0,
+    "p75": 953.0,
+    "n": 19
+   },
+   "delay_from_label_min": {
+    "median": -164.0,
+    "p75": -4.5,
+    "n": 19
+   }
+  }
+ },
+ "series": [
+  {
+   "series": "realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 0,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 4032
+   },
+   "windows_total": 2,
+   "windows_scored": 2,
+   "score_days": 8.4,
+   "systems": {
+    "A_baseline": {
+     "threshold": 28.23483194609778,
+     "pages": 9,
+     "tp": 1,
+     "fp": 8,
+     "detected": 1,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 500.0,
+      "p75": 500.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": 0.0,
+      "p75": 0.0,
+      "n": 1
+     },
+     "delays_start": [
+      500
+     ],
+     "delays_label": [
+      0
+     ]
+    },
+    "C_univariate": {
+     "threshold": 28.23483194609778,
+     "pages": 8,
+     "tp": 1,
+     "fp": 7,
+     "detected": 1,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 835.0,
+      "p75": 835.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": 335.0,
+      "p75": 335.0,
+      "n": 1
+     },
+     "delays_start": [
+      835
+     ],
+     "delays_label": [
+      335
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 0,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 4032
+   },
+   "windows_total": 2,
+   "windows_scored": 1,
+   "score_days": 8.4,
+   "systems": {
+    "A_baseline": {
+     "threshold": 7.533273418541655,
+     "pages": 9,
+     "tp": 1,
+     "fp": 8,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 565.0,
+      "p75": 565.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": 65.0,
+      "p75": 65.0,
+      "n": 1
+     },
+     "delays_start": [
+      565
+     ],
+     "delays_label": [
+      65
+     ]
+    },
+    "C_univariate": {
+     "threshold": 7.533273418541655,
+     "pages": 8,
+     "tp": 1,
+     "fp": 7,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 955.0,
+      "p75": 955.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": 455.0,
+      "p75": 455.0,
+      "n": 1
+     },
+     "delays_start": [
+      955
+     ],
+     "delays_label": [
+      455
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 4032,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 4032
+   },
+   "windows_total": 2,
+   "windows_scored": 1,
+   "score_days": 8.4,
+   "systems": {
+    "A_baseline": {
+     "threshold": 2.3880208823240796,
+     "pages": 27,
+     "tp": 1,
+     "fp": 26,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 498.0,
+      "p75": 498.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -2.0,
+      "p75": -2.0,
+      "n": 1
+     },
+     "delays_start": [
+      498
+     ],
+     "delays_label": [
+      -2
+     ]
+    },
+    "C_univariate": {
+     "threshold": 2.3880208823240796,
+     "pages": 4,
+     "tp": 1,
+     "fp": 3,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 498.0,
+      "p75": 498.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -2.0,
+      "p75": -2.0,
+      "n": 1
+     },
+     "delays_start": [
+      498
+     ],
+     "delays_label": [
+      -2
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 0,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 4032
+   },
+   "windows_total": 1,
+   "windows_scored": 1,
+   "score_days": 8.4,
+   "systems": {
+    "A_baseline": {
+     "threshold": 8.26882923048154,
+     "pages": 59,
+     "tp": 1,
+     "fp": 58,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 335.0,
+      "p75": 335.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -670.0,
+      "p75": -670.0,
+      "n": 1
+     },
+     "delays_start": [
+      335
+     ],
+     "delays_label": [
+      -670
+     ]
+    },
+    "C_univariate": {
+     "threshold": 8.26882923048154,
+     "pages": 9,
+     "tp": 1,
+     "fp": 8,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 335.0,
+      "p75": 335.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -670.0,
+      "p75": -670.0,
+      "n": 1
+     },
+     "delays_start": [
+      335
+     ],
+     "delays_label": [
+      -670
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/ec2_cpu_utilization_825cc2.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 4032,
+    "missing_filled": 2,
+    "missing_left_nan": 0,
+    "grid_points": 4034
+   },
+   "windows_total": 1,
+   "windows_scored": 0,
+   "score_days": 8.41,
+   "systems": {
+    "A_baseline": {
+     "threshold": 3.754476294769832,
+     "pages": 234,
+     "tp": 0,
+     "fp": 234,
+     "detected": 0,
+     "windows": 0,
+     "delay_from_window_start_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delay_from_label_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delays_start": [],
+     "delays_label": []
+    },
+    "C_univariate": {
+     "threshold": 3.754476294769832,
+     "pages": 7,
+     "tp": 0,
+     "fp": 7,
+     "detected": 0,
+     "windows": 0,
+     "delay_from_window_start_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delay_from_label_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delays_start": [],
+     "delays_label": []
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/ec2_cpu_utilization_ac20cd.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 4032,
+    "missing_filled": 5,
+    "missing_left_nan": 0,
+    "grid_points": 4037
+   },
+   "windows_total": 1,
+   "windows_scored": 1,
+   "score_days": 8.41,
+   "systems": {
+    "A_baseline": {
+     "threshold": 5.9533349178988,
+     "pages": 1,
+     "tp": 1,
+     "fp": 0,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 1016.0,
+      "p75": 1016.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -4.0,
+      "p75": -4.0,
+      "n": 1
+     },
+     "delays_start": [
+      1016
+     ],
+     "delays_label": [
+      -4
+     ]
+    },
+    "C_univariate": {
+     "threshold": 2.2229222573238063,
+     "pages": 2,
+     "tp": 1,
+     "fp": 1,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 951.0,
+      "p75": 951.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -69.0,
+      "p75": -69.0,
+      "n": 1
+     },
+     "delays_start": [
+      951
+     ],
+     "delays_label": [
+      -69
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/ec2_cpu_utilization_c6585a.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 4032,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 4032
+   },
+   "windows_total": 0,
+   "windows_scored": 0,
+   "score_days": 8.4,
+   "systems": {
+    "A_baseline": {
+     "threshold": 28.953760032270115,
+     "pages": 8,
+     "tp": 0,
+     "fp": 8,
+     "detected": 0,
+     "windows": 0,
+     "delay_from_window_start_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delay_from_label_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delays_start": [],
+     "delays_label": []
+    },
+    "C_univariate": {
+     "threshold": 28.953760032270115,
+     "pages": 8,
+     "tp": 0,
+     "fp": 8,
+     "detected": 0,
+     "windows": 0,
+     "delay_from_window_start_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delay_from_label_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delays_start": [],
+     "delays_label": []
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/ec2_cpu_utilization_fe7f93.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 4032,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 4032
+   },
+   "windows_total": 3,
+   "windows_scored": 2,
+   "score_days": 8.4,
+   "systems": {
+    "A_baseline": {
+     "threshold": 11.519043911941075,
+     "pages": 7,
+     "tp": 1,
+     "fp": 6,
+     "detected": 1,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 328.0,
+      "p75": 328.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -7.0,
+      "p75": -7.0,
+      "n": 1
+     },
+     "delays_start": [
+      328
+     ],
+     "delays_label": [
+      -7
+     ]
+    },
+    "C_univariate": {
+     "threshold": 11.519043911941075,
+     "pages": 3,
+     "tp": 1,
+     "fp": 2,
+     "detected": 1,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 328.0,
+      "p75": 328.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -7.0,
+      "p75": -7.0,
+      "n": 1
+     },
+     "delays_start": [
+      328
+     ],
+     "delays_label": [
+      -7
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/ec2_disk_write_bytes_1ef3de.csv",
+   "data_quality": {
+    "rows": 4730,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 11,
+    "off_grid": 4718,
+    "missing_filled": 3,
+    "missing_left_nan": 9,
+    "grid_points": 4730
+   },
+   "windows_total": 1,
+   "windows_scored": 1,
+   "score_days": 9.85,
+   "systems": {
+    "A_baseline": {
+     "threshold": 15.816992512605239,
+     "pages": 37,
+     "tp": 1,
+     "fp": 36,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 961.0,
+      "p75": 961.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -219.0,
+      "p75": -219.0,
+      "n": 1
+     },
+     "delays_start": [
+      961
+     ],
+     "delays_label": [
+      -219
+     ]
+    },
+    "C_univariate": {
+     "threshold": 15.816992512605239,
+     "pages": 9,
+     "tp": 1,
+     "fp": 8,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 961.0,
+      "p75": 961.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -219.0,
+      "p75": -219.0,
+      "n": 1
+     },
+     "delays_start": [
+      961
+     ],
+     "delays_label": [
+      -219
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/ec2_disk_write_bytes_c0d644.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 0,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 4032
+   },
+   "windows_total": 3,
+   "windows_scored": 3,
+   "score_days": 8.4,
+   "systems": {
+    "A_baseline": {
+     "threshold": 15.222627710882204,
+     "pages": 35,
+     "tp": 2,
+     "fp": 33,
+     "detected": 2,
+     "windows": 3,
+     "delay_from_window_start_min": {
+      "median": 245.0,
+      "p75": 270.0,
+      "n": 2
+     },
+     "delay_from_label_min": {
+      "median": -90.0,
+      "p75": -65.0,
+      "n": 2
+     },
+     "delays_start": [
+      195,
+      295
+     ],
+     "delays_label": [
+      -140,
+      -40
+     ]
+    },
+    "C_univariate": {
+     "threshold": 15.222627710882204,
+     "pages": 9,
+     "tp": 1,
+     "fp": 8,
+     "detected": 1,
+     "windows": 3,
+     "delay_from_window_start_min": {
+      "median": 195.0,
+      "p75": 195.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -140.0,
+      "p75": -140.0,
+      "n": 1
+     },
+     "delays_start": [
+      195
+     ],
+     "delays_label": [
+      -140
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/ec2_network_in_257a54.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 4032,
+    "missing_filled": 2,
+    "missing_left_nan": 0,
+    "grid_points": 4034
+   },
+   "windows_total": 1,
+   "windows_scored": 0,
+   "score_days": 8.41,
+   "systems": {
+    "A_baseline": {
+     "threshold": 5.550689896580343,
+     "pages": 0,
+     "tp": 0,
+     "fp": 0,
+     "detected": 0,
+     "windows": 0,
+     "delay_from_window_start_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delay_from_label_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delays_start": [],
+     "delays_label": []
+    },
+    "C_univariate": {
+     "threshold": 5.522689653381571,
+     "pages": 0,
+     "tp": 0,
+     "fp": 0,
+     "detected": 0,
+     "windows": 0,
+     "delay_from_window_start_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delay_from_label_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delays_start": [],
+     "delays_label": []
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/ec2_network_in_5abac7.csv",
+   "data_quality": {
+    "rows": 4730,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 11,
+    "off_grid": 4718,
+    "missing_filled": 3,
+    "missing_left_nan": 9,
+    "grid_points": 4730
+   },
+   "windows_total": 2,
+   "windows_scored": 2,
+   "score_days": 9.85,
+   "systems": {
+    "A_baseline": {
+     "threshold": 14.557550649382662,
+     "pages": 40,
+     "tp": 2,
+     "fp": 38,
+     "detected": 2,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 294.0,
+      "p75": 326.5,
+      "n": 2
+     },
+     "delay_from_label_min": {
+      "median": -296.0,
+      "p75": -263.5,
+      "n": 2
+     },
+     "delays_start": [
+      229,
+      359
+     ],
+     "delays_label": [
+      -361,
+      -231
+     ]
+    },
+    "C_univariate": {
+     "threshold": 14.556451335011378,
+     "pages": 8,
+     "tp": 2,
+     "fp": 6,
+     "detected": 2,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 509.0,
+      "p75": 649.0,
+      "n": 2
+     },
+     "delay_from_label_min": {
+      "median": -81.0,
+      "p75": 59.0,
+      "n": 2
+     },
+     "delays_start": [
+      229,
+      789
+     ],
+     "delays_label": [
+      -361,
+      199
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/elb_request_count_8c0756.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 4032,
+    "missing_filled": 8,
+    "missing_left_nan": 0,
+    "grid_points": 4040
+   },
+   "windows_total": 2,
+   "windows_scored": 1,
+   "score_days": 8.42,
+   "systems": {
+    "A_baseline": {
+     "threshold": 5.080438462857451,
+     "pages": 9,
+     "tp": 1,
+     "fp": 8,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 336.0,
+      "p75": 336.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -164.0,
+      "p75": -164.0,
+      "n": 1
+     },
+     "delays_start": [
+      336
+     ],
+     "delays_label": [
+      -164
+     ]
+    },
+    "C_univariate": {
+     "threshold": 5.080438462857451,
+     "pages": 6,
+     "tp": 1,
+     "fp": 5,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 336.0,
+      "p75": 336.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -164.0,
+      "p75": -164.0,
+      "n": 1
+     },
+     "delays_start": [
+      336
+     ],
+     "delays_label": [
+      -164
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/grok_asg_anomaly.csv",
+   "data_quality": {
+    "rows": 4621,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 0,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 4621
+   },
+   "windows_total": 3,
+   "windows_scored": 1,
+   "score_days": 9.63,
+   "systems": {
+    "A_baseline": {
+     "threshold": 8.155265067711078,
+     "pages": 19,
+     "tp": 1,
+     "fp": 18,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 120.0,
+      "p75": 120.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -265.0,
+      "p75": -265.0,
+      "n": 1
+     },
+     "delays_start": [
+      120
+     ],
+     "delays_label": [
+      -265
+     ]
+    },
+    "C_univariate": {
+     "threshold": 8.155265067711078,
+     "pages": 7,
+     "tp": 1,
+     "fp": 6,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 370.0,
+      "p75": 370.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -15.0,
+      "p75": -15.0,
+      "n": 1
+     },
+     "delays_start": [
+      370
+     ],
+     "delays_label": [
+      -15
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/iio_us-east-1_i-a2eb1cd9_NetworkIn.csv",
+   "data_quality": {
+    "rows": 1243,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 0,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 1243
+   },
+   "windows_total": 2,
+   "windows_scored": 0,
+   "score_days": 2.59,
+   "systems": {
+    "A_baseline": {
+     "threshold": 12.560297628616421,
+     "pages": 0,
+     "tp": 0,
+     "fp": 0,
+     "detected": 0,
+     "windows": 0,
+     "delay_from_window_start_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delay_from_label_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delays_start": [],
+     "delays_label": []
+    },
+    "C_univariate": {
+     "threshold": 12.560297628616421,
+     "pages": 0,
+     "tp": 0,
+     "fp": 0,
+     "detected": 0,
+     "windows": 0,
+     "delay_from_window_start_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delay_from_label_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delays_start": [],
+     "delays_label": []
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 0,
+    "missing_filled": 1,
+    "missing_left_nan": 0,
+    "grid_points": 4033
+   },
+   "windows_total": 2,
+   "windows_scored": 2,
+   "score_days": 8.4,
+   "systems": {
+    "A_baseline": {
+     "threshold": 5.50892922001491,
+     "pages": 2,
+     "tp": 1,
+     "fp": 1,
+     "detected": 1,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 505.0,
+      "p75": 505.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": 0.0,
+      "p75": 0.0,
+      "n": 1
+     },
+     "delays_start": [
+      505
+     ],
+     "delays_label": [
+      0
+     ]
+    },
+    "C_univariate": {
+     "threshold": 5.50892922001491,
+     "pages": 2,
+     "tp": 1,
+     "fp": 1,
+     "detected": 1,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 505.0,
+      "p75": 505.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": 0.0,
+      "p75": 0.0,
+      "n": 1
+     },
+     "delays_start": [
+      505
+     ],
+     "delays_label": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "series": "realAWSCloudwatch/rds_cpu_utilization_e47b3b.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 4032,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 4032
+   },
+   "windows_total": 2,
+   "windows_scored": 1,
+   "score_days": 8.4,
+   "systems": {
+    "A_baseline": {
+     "threshold": 2.102048157747445,
+     "pages": 155,
+     "tp": 1,
+     "fp": 154,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 8.0,
+      "p75": 8.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -492.0,
+      "p75": -492.0,
+      "n": 1
+     },
+     "delays_start": [
+      8
+     ],
+     "delays_label": [
+      -492
+     ]
+    },
+    "C_univariate": {
+     "threshold": 2.102048157747445,
+     "pages": 5,
+     "tp": 0,
+     "fp": 5,
+     "detected": 0,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delay_from_label_min": {
+      "median": null,
+      "p75": null,
+      "n": 0
+     },
+     "delays_start": [],
+     "delays_label": []
+    }
+   }
+  },
+  {
+   "series": "realKnownCause/ambient_temperature_system_failure.csv",
+   "data_quality": {
+    "rows": 7267,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 0,
+    "missing_filled": 21798,
+    "missing_left_nan": 65580,
+    "grid_points": 94645
+   },
+   "windows_total": 2,
+   "windows_scored": 2,
+   "score_days": 197.18,
+   "systems": {
+    "A_baseline": {
+     "threshold": 2.0886918571866238,
+     "pages": 904,
+     "tp": 2,
+     "fp": 902,
+     "detected": 2,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 1860.0,
+      "p75": 2790.0,
+      "n": 2
+     },
+     "delay_from_label_min": {
+      "median": -14190.0,
+      "p75": -12525.0,
+      "n": 2
+     },
+     "delays_start": [
+      0,
+      3720
+     ],
+     "delays_label": [
+      -10860,
+      -17520
+     ]
+    },
+    "C_univariate": {
+     "threshold": 2.0886918571866238,
+     "pages": 90,
+     "tp": 2,
+     "fp": 88,
+     "detected": 2,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 2370.0,
+      "p75": 3045.0,
+      "n": 2
+     },
+     "delay_from_label_min": {
+      "median": -13680.0,
+      "p75": -11760.0,
+      "n": 2
+     },
+     "delays_start": [
+      1020,
+      3720
+     ],
+     "delays_label": [
+      -9840,
+      -17520
+     ]
+    }
+   }
+  },
+  {
+   "series": "realKnownCause/cpu_utilization_asg_misconfiguration.csv",
+   "data_quality": {
+    "rows": 18050,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 0,
+    "off_grid": 18050,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 18050
+   },
+   "windows_total": 1,
+   "windows_scored": 1,
+   "score_days": 37.6,
+   "systems": {
+    "A_baseline": {
+     "threshold": 10.309973943271626,
+     "pages": 139,
+     "tp": 1,
+     "fp": 138,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 996.0,
+      "p75": 996.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -1259.0,
+      "p75": -1259.0,
+      "n": 1
+     },
+     "delays_start": [
+      996
+     ],
+     "delays_label": [
+      -1259
+     ]
+    },
+    "C_univariate": {
+     "threshold": 10.309973943271626,
+     "pages": 23,
+     "tp": 1,
+     "fp": 22,
+     "detected": 1,
+     "windows": 1,
+     "delay_from_window_start_min": {
+      "median": 996.0,
+      "p75": 996.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -1259.0,
+      "p75": -1259.0,
+      "n": 1
+     },
+     "delays_start": [
+      996
+     ],
+     "delays_label": [
+      -1259
+     ]
+    }
+   }
+  },
+  {
+   "series": "realKnownCause/ec2_request_latency_system_failure.csv",
+   "data_quality": {
+    "rows": 4032,
+    "backwards_steps": 0,
+    "duplicates_collapsed": 11,
+    "off_grid": 4020,
+    "missing_filled": 4,
+    "missing_left_nan": 9,
+    "grid_points": 4033
+   },
+   "windows_total": 3,
+   "windows_scored": 3,
+   "score_days": 8.4,
+   "systems": {
+    "A_baseline": {
+     "threshold": 3.3863608233566604,
+     "pages": 20,
+     "tp": 3,
+     "fp": 17,
+     "detected": 3,
+     "windows": 3,
+     "delay_from_window_start_min": {
+      "median": 169.0,
+      "p75": 241.5,
+      "n": 3
+     },
+     "delay_from_label_min": {
+      "median": -166.0,
+      "p75": -93.5,
+      "n": 3
+     },
+     "delays_start": [
+      169,
+      314,
+      119
+     ],
+     "delays_label": [
+      -166,
+      -21,
+      -216
+     ]
+    },
+    "C_univariate": {
+     "threshold": 3.2235327276830814,
+     "pages": 8,
+     "tp": 2,
+     "fp": 6,
+     "detected": 2,
+     "windows": 3,
+     "delay_from_window_start_min": {
+      "median": 144.0,
+      "p75": 156.5,
+      "n": 2
+     },
+     "delay_from_label_min": {
+      "median": -191.0,
+      "p75": -178.5,
+      "n": 2
+     },
+     "delays_start": [
+      169,
+      119
+     ],
+     "delays_label": [
+      -166,
+      -216
+     ]
+    }
+   }
+  },
+  {
+   "series": "realKnownCause/machine_temperature_system_failure.csv",
+   "data_quality": {
+    "rows": 22695,
+    "backwards_steps": 1,
+    "duplicates_collapsed": 12,
+    "off_grid": 0,
+    "missing_filled": 0,
+    "missing_left_nan": 0,
+    "grid_points": 22683
+   },
+   "windows_total": 4,
+   "windows_scored": 2,
+   "score_days": 47.26,
+   "systems": {
+    "A_baseline": {
+     "threshold": 3.6494972428576746,
+     "pages": 28,
+     "tp": 1,
+     "fp": 27,
+     "detected": 1,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 415.0,
+      "p75": 415.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -1000.0,
+      "p75": -1000.0,
+      "n": 1
+     },
+     "delays_start": [
+      415
+     ],
+     "delays_label": [
+      -1000
+     ]
+    },
+    "C_univariate": {
+     "threshold": 1.8022044995650455,
+     "pages": 27,
+     "tp": 1,
+     "fp": 26,
+     "detected": 1,
+     "windows": 2,
+     "delay_from_window_start_min": {
+      "median": 260.0,
+      "p75": 260.0,
+      "n": 1
+     },
+     "delay_from_label_min": {
+      "median": -1155.0,
+      "p75": -1155.0,
+      "n": 1
+     },
+     "delays_start": [
+      260
+     ],
+     "delays_label": [
+      -1155
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+anomaly-detector demo: injected outage replayed through System C (frozen thresholds)
+machine=machine-1-1 team=team-1 w=0.5 gap=30min threshold=18.936 budget=5/team/day
+injected metrics [22, 6, 0, 11] (0-indexed), ramp over 10 min, held to 30 min
+injected at test minute 11842 (synthetic clock day 28, minute-of-day 1)
+
++   8 sigma: peak score   6.07 < threshold 18.94 -> no page -> MISSED
++  16 sigma: peak score   9.77 < threshold 18.94 -> no page -> MISSED
++  24 sigma: peak score  13.77 < threshold 18.94 -> no page -> MISSED
++  32 sigma: peak score  17.77 < threshold 18.94 -> no page -> MISSED
++  40 sigma: peak score  21.77 -> PAGED at minute 11850, delay 8 min; top-5 metrics [15, 10, 11, 22, 0], injected in top-5: 3/4 -> CAUGHT
++  48 sigma: peak score  25.77 -> PAGED at minute 11849, delay 7 min; top-5 metrics [15, 10, 11, 22, 0], injected in top-5: 3/4 -> CAUGHT
+
+RESULT: CAUGHT at +40 sigma (smallest magnitude that pages at this budget)

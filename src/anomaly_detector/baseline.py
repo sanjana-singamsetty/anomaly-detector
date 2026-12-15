@@ -36,10 +36,10 @@ class SeasonalBaseline:
         e = np.where(np.isnan(e), fb, e)
         return np.where(np.isnan(e), self.glob[None, :], e)
 
-    def z(self, x: np.ndarray, minutes: np.ndarray) -> np.ndarray:
-        """Robust z, clipped to +/-Z_CLIP. NaN input stays NaN (missing never alerts)."""
+    def z(self, x: np.ndarray, minutes: np.ndarray, clip: float | None = Z_CLIP) -> np.ndarray:
+        """Robust z, clipped to +/-clip. NaN input stays NaN (missing never alerts)."""
         r = (x - self.expected(minutes)) / self.scale[None, :]
-        return np.clip(r, -Z_CLIP, Z_CLIP)
+        return r if clip is None else np.clip(r, -clip, clip)
 
 
 def _grouped_median(x: np.ndarray, keys: np.ndarray, n_keys: int) -> tuple[np.ndarray, np.ndarray]:
@@ -50,12 +50,14 @@ def _grouped_median(x: np.ndarray, keys: np.ndarray, n_keys: int) -> tuple[np.nd
     return med, cnt
 
 
-def fit_baseline(x: np.ndarray, minutes: np.ndarray, abs_floor: float = 1e-2) -> SeasonalBaseline:
+def fit_baseline(x: np.ndarray, minutes: np.ndarray, abs_floor: float = 1e-2, std_frac: float = 0.5) -> SeasonalBaseline:
     """Fit per-metric medians by hour-of-week, falling back to hour-of-day when n < MIN_BIN.
 
-    scale = 1.4826 * MAD(train residuals), floored at max(0.05 * residual std, abs_floor).
+    scale = 1.4826 * MAD(train residuals), floored at max(std_frac * residual std, abs_floor).
     abs_floor = 0.01 because SMD metrics are min-max normalised to ~[0, 1]: a metric that is
-    flat in train would otherwise get scale ~0 and a z of 50 on any tiny wiggle (NOTES.md).
+    flat in train would otherwise get scale ~0 and a z of 50 on any tiny wiggle.
+    std_frac = 0.5 (spec said 0.05) was chosen on the SMD tune range only: many SMD metrics are
+    spiky/quantised so MAD << std, and the tighter scale floods the score with noise (NOTES.md).
     """
     x = np.asarray(x, dtype=float)
     k_how, k_hod = season_keys(minutes)
@@ -68,6 +70,6 @@ def fit_baseline(x: np.ndarray, minutes: np.ndarray, abs_floor: float = 1e-2) ->
     r = x - base.expected(minutes)
     med = np.nanmedian(r, axis=0)
     mad = 1.4826 * np.nanmedian(np.abs(r - med), axis=0)
-    floor = np.maximum(0.05 * np.nanstd(r, axis=0), abs_floor)
+    floor = np.maximum(std_frac * np.nanstd(r, axis=0), abs_floor)
     base.scale = np.maximum(np.nan_to_num(mad), floor)
     return base
