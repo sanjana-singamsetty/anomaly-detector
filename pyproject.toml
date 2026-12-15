@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anomaly-detector"
+version = "0.1.0"
+description = "Multivariate infrastructure anomaly detector with a hard daily alert budget"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scikit-learn", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+anomaly-detector = "anomaly_detector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+anomaly_detector = ["manifest.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["data: needs downloaded datasets in data/raw"]
+addopts = "-m 'not data'"

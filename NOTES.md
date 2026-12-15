@@ -16,3 +16,21 @@ The user was asleep. These are the calls that rest on judgment rather than on ha
    - SMD interpretation-label rows don't match label segments one-to-one on machine-1-3, machine-3-2 and machine-3-3, so they are matched by overlap.
    - Interpretation dims are 1-indexed (range 1–38).
 10. **Disk.** The volume is 96% full (8.9 GB free). The SMD download is about 0.5 GB, and nothing larger will be fetched.
+
+---
+
+# Build run (run 2) progress log
+
+## Milestone 1 (done): data + core pipeline
+- Branch `build`. `.venv` (system-site-packages, editable install). `data/raw/` downloaded: SMD 464 MB (112 files), NAB subset 3.4 MB (23 files), sizes checked against `src/anomaly_detector/manifest.json` (built from the cached GitHub tree listings in /tmp).
+- Modules: data, baseline, residual, scoring, grouping, budget, metrics, ranking, replay, evaluate.
+- Features cached to `results/cache/*.npz` (gitignored), ~18 s for 28 machines.
+- First headline (team scope, B=5, tune [0,.4) score [.4,1)): C_full precision 0.31, recall 0.24, median delay 4 min, V-measure 0.83, hard cap holds (max 5/team-day). A/B without cap blow through budget in the score period (30 and 15 pages/team-day) because thresholds calibrated on the tune period do not transfer: SMD test halves drift a lot (median top-3 |z| on test is 5-9).
+
+## Decisions made in build run
+- **Robust-z scale floor** = max(0.05·residual std, 0.01). Spec said 1e-6 absolute floor; SMD is min-max normalised to ~[0,1], and with 1e-6 any metric flat in train scores z=50 on tiny test wiggles. 0.01 = 1% of range. Chosen before looking at labels.
+- **Threshold search**: page count is not monotone in threshold (very low threshold → each machine is one giant incident → "under budget"). Fixed by scanning down a log-spaced quantile ladder from the top and bisecting at the first break. Found by a bug where every system paged 0 times.
+- **Budget rate denominator**: "pages per team-day" = pages / union of the team's machines' period lengths in days (machines have different offsets on the synthetic clock).
+- **Replay**: train half fits the frozen models; paging is replayed over the test half. Pages from the tune part still spend the daily cap for the score part (they happened). Only score-range pages/segments are evaluated.
+- **Tuning objective for (w, G)**: max detected segments in tune range with cap on (≈ precision at fixed page budget); ties → fewer pages. One (w, G) for all teams, thresholds per team.
+- Budget curve and scopes reuse the B=5 tuned (w, G) and re-derive thresholds per budget.
