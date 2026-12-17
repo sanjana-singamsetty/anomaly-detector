@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anomaly detector: page re-ranker demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Which alerts deserve a page?</h1>
+  <p class="lede">Server Machine Dataset, on-call <b id="team">team</b>, hard budget of <b id="budget">5</b> pages per day.
+  A LightGBM model (ONNX, <span id="size"></span>) scores each candidate incident a few minutes after it starts.
+  Move the threshold and watch precision and recall on the held-out period.</p>
+
+  <section class="controls">
+    <label for="th">Page if probability ≥ <output id="thv"></output></label>
+    <input id="th" type="range" min="0" max="1" step="any">
+    <button id="reset" type="button">Reset to tuned threshold</button>
+  </section>
+
+  <section class="stats" aria-live="polite">
+    <div><span class="k">pages</span><span id="s-pages" class="v">–</span></div>
+    <div><span class="k">precision</span><span id="s-prec" class="v">–</span></div>
+    <div><span class="k">recall</span><span id="s-rec" class="v">–</span></div>
+    <div><span class="k">suppressed by cap</span><span id="s-sup" class="v">–</span></div>
+  </section>
+
+  <canvas id="tl" width="1000" height="260" aria-label="Timeline of labeled incidents and pages per machine"></canvas>
+  <p class="legend"><span class="sw seg"></span>labeled incident (+5 min) <span class="sw tp"></span>true page <span class="sw fp"></span>false page <span class="sw sup"></span>suppressed by cap</p>
+
+  <section>
+    <h2>Measured results (all teams, from results/models.json)</h2>
+    <table id="head"><thead><tr><th>System</th><th>pages</th><th>precision</th><th>recall</th><th>median delay (min)</th></tr></thead><tbody></tbody></table>
+    <p class="note" id="parity"></p>
+  </section>
+  <p class="note">Code, data pipeline and full report: <a href="https://github.com/sanjana-singamsetty/anomaly-detector">github.com/sanjana-singamsetty/anomaly-detector</a>. Target was 0.70 precision at 5 pages/team/day; it is not met.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

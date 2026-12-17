@@ -1,4 +1,4 @@
-"""anomaly-detector CLI: download | prepare | evaluate | nab | report | demo | check-labels | replay | all."""
+"""anomaly-detector CLI: download | prepare | evaluate | nab | models | report | demo | check-labels | replay | all."""
 from __future__ import annotations
 
 import argparse
@@ -93,10 +93,25 @@ def cmd_replay(a, p):
     return 0
 
 
+def cmd_models(a, p):
+    """Lightweight models: autoencoder (D) and LightGBM page re-ranker (E) vs C -> results/models.json,
+    then ONNX export + static demo data (artifacts/, space/)."""
+    from .autoencoder import prepare_ae
+    from .export import run as export_run
+    from .models_eval import run
+
+    feats = _feats(p)
+    zae = prepare_ae(p["raw"], p["cache"], SMD_MACHINES, force=getattr(a, "force", False))
+    res, e_head = run(feats, zae, p["results"] / "models.json", budget=a.budget)
+    out = export_run(Path(a.root), feats, e_head, res, p["raw"])
+    return 0 if out["parity_ok"] else 3
+
+
 def cmd_all(a, p):
     t = time.time()
     for name, fn in [("download", cmd_download), ("prepare", cmd_prepare), ("evaluate", cmd_evaluate),
-                     ("nab", cmd_nab), ("check-labels", cmd_check_labels), ("demo", cmd_demo), ("report", cmd_report)]:
+                     ("nab", cmd_nab), ("check-labels", cmd_check_labels), ("demo", cmd_demo), ("models", cmd_models),
+                     ("report", cmd_report)]:
         print(f"== {name}")
         rc = fn(a, p)
         if rc:
@@ -119,6 +134,9 @@ def main(argv=None) -> int:
     sub.add_parser("check-labels", help="label PNGs + doubtful-label list")
     sd = sub.add_parser("demo", help="inject an outage and check System C pages it")
     sd.add_argument("--machine", default="machine-1-1")
+    sm = sub.add_parser("models", help="autoencoder + LightGBM re-ranker vs C, ONNX export -> results/models.json")
+    sm.add_argument("--budget", type=int, default=5)
+    sm.add_argument("--force", action="store_true", help="refit the autoencoders")
     sub.add_parser("report", help="build reports/REPORT.md from results/*.json")
     sr = sub.add_parser("replay", help="replay one system and print per-owner numbers")
     sr.add_argument("--budget", type=int, default=5)
@@ -131,7 +149,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     p = _paths(a)
     return {"download": cmd_download, "prepare": cmd_prepare, "evaluate": cmd_evaluate, "nab": cmd_nab,
-            "check-labels": cmd_check_labels, "demo": cmd_demo, "report": cmd_report, "replay": cmd_replay,
+            "check-labels": cmd_check_labels, "demo": cmd_demo, "report": cmd_report, "replay": cmd_replay, "models": cmd_models,
             "all": cmd_all}[a.cmd](a, p)
 
 

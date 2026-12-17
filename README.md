@@ -10,11 +10,16 @@ IsolationForest on the z-vector → score `S = w·z_IF + (1−w)·mean(top-3 |z|
 incidents (same machine, gaps ≤ G min) → pages (incident start) → hard daily cap per team →
 metrics ranked by who moved first and how far.
 
+**Lightweight models (v0.2).** Two small models are compared against that system at the same budget:
+a per-machine dense autoencoder (≈1.5k weights, System D) and a LightGBM page re-ranker (150 trees,
+7 leaves, System E) that decides which candidate incidents deserve a page. Both export to ONNX
+(71 KB and 7 KB) and the re-ranker runs in the browser in a static Hugging Face Space (`space/`).
+
 ## Installation and run guide
 
 ### Requirements
 
-- Python 3.10 or newer (verified on 3.12, macOS arm64). No GPU, no torch.
+- Python 3.10 or newer (verified on 3.12, macOS arm64). No GPU, no torch. LightGBM and ONNX Runtime are CPU wheels.
 - About 1 GB of disk: 0.5 GB for the datasets, plus the environment and results.
 - Internet only for the first `download`; everything after that runs offline.
 
@@ -35,7 +40,7 @@ pandas < 3 and numpy < 2; pandas 3 makes two tests fail with
 Check the install:
 
 ```bash
-.venv/bin/python -m pytest -q          # offline unit + synthetic end-to-end tests: expect "12 passed"
+.venv/bin/python -m pytest -q          # offline unit + synthetic end-to-end tests: expect "15 passed"
 ```
 
 ### 2. Run the whole pipeline
@@ -45,7 +50,7 @@ Check the install:
 ```
 
 This runs download (~0.5 GB, skipped if `data/raw/` is already there) → prepare → evaluate → nab →
-check-labels → demo → report. About 30 s once the data is downloaded. Then:
+check-labels → demo → models → report. About 1 minute once the data is downloaded. Then:
 
 ```bash
 open reports/REPORT.md                 # macOS; on Linux: xdg-open reports/REPORT.md
@@ -60,6 +65,7 @@ open reports/REPORT.md                 # macOS; on Linux: xdg-open reports/REPOR
 .venv/bin/anomaly-detector evaluate --budget 3                     # try a tighter page budget
 .venv/bin/anomaly-detector demo --machine machine-1-1              # injected outage; exit code ≠ 0 if missed
 .venv/bin/anomaly-detector replay --system C --scope team --budget 5
+.venv/bin/anomaly-detector models                                  # autoencoder + LightGBM re-ranker vs C, ONNX export
 .venv/bin/anomaly-detector report                                  # rebuild REPORT.md from results/*.json
 ```
 
@@ -82,6 +88,7 @@ open reports/REPORT.md                 # macOS; on Linux: xdg-open reports/REPOR
 | `nab` | NAB secondary check → `results/nab.json` |
 | `check-labels` | flags doubtful SMD label segments, PNGs in `reports/label_checks/` |
 | `demo [--machine machine-1-1]` | injects an outage, replays System C with frozen thresholds; exit ≠ 0 if missed |
+| `models [--budget 5] [--force]` | Systems D (autoencoder) and E (LightGBM re-ranker) vs C on the headline split and 3 folds → `results/models.json`; ONNX export to `artifacts/` and `space/`, parity check (exit 3 if it fails) |
 | `report` | `reports/REPORT.md` + figures, generated only from `results/*.json` |
 | `replay --system {A,B,C,C-no-grouping} --scope {team,machine,fleet} --budget N` | per-owner table |
 
@@ -100,5 +107,31 @@ On this split most of C's precision gain over A comes from the hard cap itself (
 with C); grouping is what lifts V-measure. Over 3 time folds × 3 teams C leads A-with-cap
 (precision 0.42 vs 0.35, recall 0.40 vs 0.33). Numbers in this table are copied from the generated report. Full tables,
 fold spread, budget curve, NAB, label check, demo and limitations: [reports/REPORT.md](reports/REPORT.md).
+
+## Lightweight models (from `reports/REPORT.md`, same budget and split)
+
+| System | pages | precision | recall | median delay | precision over 3 folds × 3 teams |
+|---|---|---|---|---|---|
+| C. full system (IsolationForest blend) | 203 | 0.31 | 0.29 | 4 min | 0.42 [0.24, 0.62] |
+| D. tiny autoencoder instead of the IsolationForest | 190 | 0.34 | 0.30 | 4 min | 0.39 [0.18, 0.58] |
+| E. LightGBM page re-ranker | 156 | 0.37 | 0.27 | 5 min | 0.38 [0.22, 0.54] |
+
+E has the best precision on the headline split but not on average across folds, so it is a
+modest, unstable gain, not a fix: the 0.70 target is still not met. Tuning for D chose w = 0 on the
+headline split (the autoencoder score was not rewarded in the tune range). All of E's settings come
+from the tune range (fit on its first 60%, threshold on the last 40%, hold and candidate budget by
+a nested split). ONNX Runtime matches Python to 1e-7.
+
+## Release: Kaggle notebook, Hugging Face model, dataset and Space
+
+```bash
+.venv/bin/python release/make_notebook.py      # writes notebooks/kaggle.ipynb
+.venv/bin/python release/publish_hf.py --dry-run
+```
+
+On Kaggle: File → Import notebook → `notebooks/kaggle.ipynb`, turn Internet on, add the secret
+`HF_TOKEN`, Run All. It clones this repo, installs the lock file, reruns every step and publishes
+`anomaly-detector-page-ranker` (model), `smd-page-candidates` (dataset) and `anomaly-detector-demo`
+(static Space, free tier). To preview the Space locally: `cd space && python3 -m http.server`.
 
 Design and every judgment call: [SPEC.md](SPEC.md), [GRILL.md](GRILL.md), [NOTES.md](NOTES.md).

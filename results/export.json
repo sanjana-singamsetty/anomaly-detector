@@ -1,0 +1,9 @@
+{
+ "ranker_onnx_max_abs_diff": 1.4323986630149221e-07,
+ "autoencoder_onnx_max_abs_diff": 4.708783312157294e-07,
+ "ranker_bytes": 72744,
+ "autoencoder_bytes": 6986,
+ "demo_candidates": 608,
+ "demo_segments": 72,
+ "parity_ok": true
+}

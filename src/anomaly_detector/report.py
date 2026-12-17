@@ -200,6 +200,66 @@ def run(results: Path, reports: Path) -> Path:
         w("![demo](figures/demo.png)\n")
         w("```\n" + demo.strip() + "\n```\n")
 
+    mj = json.loads((results / "models.json").read_text()) if (results / "models.json").exists() else None
+    ex = json.loads((results / "export.json").read_text()) if (results / "export.json").exists() else None
+    if mj:
+        ML = {"C_full": "C. Full system (IsolationForest blend)",
+              "D_autoencoder": "D. C with a tiny autoencoder instead of the IsolationForest",
+              "E_reranker": "E. C's candidates re-ranked by a LightGBM page model"}
+        w(f"## Lightweight models (D, E) vs C at {mj['budget']} pages/team/day\n")
+        w("Generated from `results/models.json` (`anomaly-detector models`). D: a per-machine dense autoencoder "
+          "38→16→6→16→38 on clipped robust z (train half only); its reconstruction error replaces z_IF and w, G are "
+          "re-tuned. E: candidates from C's score at a lower threshold (budget × cand_mult) are grouped as in C; "
+          "a LightGBM classifier (150 trees, 7 leaves) decides at min(start + hold, end) whether to page. E is fitted "
+          "on the first 60% of the tune range, its probability threshold is set from the budget on the last 40%, and "
+          "hold and cand_mult are chosen by a nested split inside the tune range. The score range is only replayed.\n")
+        w("### Headline split (score last 60%)\n")
+        w("| System | pages | precision | recall | median delay (min) | V-measure | max pages in a team-day | tuned |")
+        w("|---|---|---|---|---|---|---|---|")
+        for k, lbl in ML.items():
+            r = mj["headline"][k]
+            p = r["pooled"]
+            cf = r.get("config", {})
+            if k == "E_reranker":
+                tuned = f"hold {cf['hold']} min, cand_mult {cf['cand_mult']}, {cf['n_train']} train candidates ({cf['n_pos']} positive)"
+            elif k == "D_autoencoder":
+                tuned = f"w {cf['tuned']['w']}, G {cf['tuned']['gap']}"
+            else:
+                tuned = f"w {cf.get('w')}, G {cf.get('gap')}"
+            w(f"| {lbl} | {p['pages']} | {f(p['precision'])} | {f(p['recall'])} | {f(p['delay']['median'], 1)} | "
+              f"{f(p['grouping']['v_measure'])} | {p['max_pages_per_day']} | {tuned} |")
+        w("")
+        w("### Per fold (precision / recall, pooled over teams)\n")
+        w("| Fold score range | " + " | ".join(ML) + " |")
+        w("|---|" + "---|" * len(ML))
+        for fo in mj["folds"]:
+            w(f"| {fo['split'][1]}–{fo['split'][2]} | " + " | ".join(
+                f"{f(fo[k]['pooled']['precision'])} / {f(fo[k]['pooled']['recall'])}" for k in ML) + " |")
+        w("")
+        w("| System | precision mean [min, max] over 3 folds × 3 teams | recall mean [min, max] | median delay mean |")
+        w("|---|---|---|---|")
+        for k, lbl in ML.items():
+            fs = mj["fold_spread"][k]
+            w(f"| {lbl} | {f(fs['precision']['mean'])} [{f(fs['precision']['min'])}, {f(fs['precision']['max'])}] | "
+              f"{f(fs['recall']['mean'])} [{f(fs['recall']['min'])}, {f(fs['recall']['max'])}] | {f(fs['median_delay']['mean'], 1)} |")
+        w("")
+        hc, he = mj["headline"]["C_full"]["pooled"], mj["headline"]["E_reranker"]["pooled"]
+        n_better = sum(1 for fo in mj["folds"] if (fo["E_reranker"]["pooled"]["precision"] or 0) > (fo["C_full"]["pooled"]["precision"] or 0))
+        dw = mj["headline"]["D_autoencoder"].get("config", {}).get("tuned", {}).get("w")
+        w(f"Reading: on the headline split E pages at precision {f(he['precision'])} vs C's {f(hc['precision'])} "
+          f"(recall {f(he['recall'])} vs {f(hc['recall'])}); E beats C on {n_better} of {len(mj['folds'])} folds. "
+          f"The tuning for D picked w = {dw} on the headline split, which means the tune range did not reward the "
+          "autoencoder score; D's differences from C there come from the re-tuned grouping gap. "
+          f"Neither model reaches the {T['precision']} precision target.\n")
+        imp = mj["headline"]["E_reranker"]["config"]["feature_importance"]
+        w("E feature importance (split counts, headline model): " +
+          ", ".join(f"{k} {v}" for k, v in sorted(imp.items(), key=lambda x: -x[1])) + ".\n")
+    if ex:
+        w(f"ONNX export (`artifacts/`): ranker {ex['ranker_bytes']} bytes, autoencoder {ex['autoencoder_bytes']} bytes; "
+          f"max |ONNX Runtime − Python| = {ex['ranker_onnx_max_abs_diff']:.1e} (ranker), "
+          f"{ex['autoencoder_onnx_max_abs_diff']:.1e} (autoencoder). The static demo in `space/` replays "
+          f"{ex['demo_candidates']} team-1 candidates through the ONNX ranker in the browser.\n")
+
     w("## Resume bullet (filled from the numbers above)\n")
     w(f"> Built a multivariate anomaly detector for 38-metric server telemetry with a hard on-call budget of {B} pages/team/day; "
       f"replayed on {smd['n_machines']} SMD machines it reached {f(c['precision'])} page precision "

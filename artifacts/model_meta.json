@@ -1,0 +1,60 @@
+{
+ "features": [
+  "s_max",
+  "s_mean",
+  "s_at_start",
+  "s_over_th",
+  "top3_max",
+  "zif_max",
+  "zae_max",
+  "n_metrics_over3",
+  "duration",
+  "hour",
+  "min_since_prev",
+  "prev_24h",
+  "alert_frac_60"
+ ],
+ "budget_pages_per_team_day": 5,
+ "hold_min": 5,
+ "cand_mult": 4,
+ "w": 0.5,
+ "gap_min": 30,
+ "fit_range": [
+  0.0,
+  0.24
+ ],
+ "calib_range": [
+  0.24,
+  0.4
+ ],
+ "score_range": [
+  0.4,
+  1.0
+ ],
+ "prob_thresholds": {
+  "team-1": 0.07743341529804917,
+  "team-2": 0.038090870606669845,
+  "team-3": 0.20102692639148848
+ },
+ "cand_thresholds": {
+  "team-1": 8.325449113750292,
+  "team-2": 8.510628298703624,
+  "team-3": 11.248408800415778
+ },
+ "autoencoder": {
+  "machine": "machine-1-1",
+  "hidden": [
+   16,
+   6,
+   16
+  ],
+  "center": 0.0008324862715150262,
+  "scale": 0.0006130377662463578,
+  "input": "clip(z, -10, 10) / 10"
+ },
+ "versions": {
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.5.1",
+  "onnxruntime": "1.20.1"
+ }
+}

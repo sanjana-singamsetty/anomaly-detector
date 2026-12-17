@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anomaly-detector"
-version = "0.1.0"
+version = "0.2.0"
 description = "Multivariate infrastructure anomaly detector with a hard daily alert budget"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26,<2", "pandas>=2.2,<3", "scikit-learn>=1.5,<1.6", "scipy", "matplotlib", "contourpy<1.3.1"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
+models = ["lightgbm==4.7.0", "onnx==1.17.0", "onnxruntime==1.20.1", "skl2onnx==1.18.0", "onnxmltools==1.13.0", "protobuf==5.29.3"]
 
 [project.scripts]
 anomaly-detector = "anomaly_detector.cli:main"

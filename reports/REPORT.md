@@ -184,6 +184,38 @@ injected at test minute 11842 (synthetic clock day 28, minute-of-day 1)
 RESULT: CAUGHT at +40 sigma (smallest magnitude that pages at this budget)
 ```
 
+## Lightweight models (D, E) vs C at 5 pages/team/day
+
+Generated from `results/models.json` (`anomaly-detector models`). D: a per-machine dense autoencoder 38→16→6→16→38 on clipped robust z (train half only); its reconstruction error replaces z_IF and w, G are re-tuned. E: candidates from C's score at a lower threshold (budget × cand_mult) are grouped as in C; a LightGBM classifier (150 trees, 7 leaves) decides at min(start + hold, end) whether to page. E is fitted on the first 60% of the tune range, its probability threshold is set from the budget on the last 40%, and hold and cand_mult are chosen by a nested split inside the tune range. The score range is only replayed.
+
+### Headline split (score last 60%)
+
+| System | pages | precision | recall | median delay (min) | V-measure | max pages in a team-day | tuned |
+|---|---|---|---|---|---|---|---|
+| C. Full system (IsolationForest blend) | 203 | 0.31 | 0.29 | 4.0 | 0.98 | 5 | w 0.5, G 30 |
+| D. C with a tiny autoencoder instead of the IsolationForest | 190 | 0.34 | 0.30 | 4.0 | 0.87 | 5 | w 0.0, G 5 |
+| E. C's candidates re-ranked by a LightGBM page model | 156 | 0.37 | 0.27 | 5.0 | 0.97 | 5 | hold 5 min, cand_mult 4, 492 train candidates (60 positive) |
+
+### Per fold (precision / recall, pooled over teams)
+
+| Fold score range | C_full | D_autoencoder | E_reranker |
+|---|---|---|---|
+| 0.3–0.53 | 0.36 / 0.44 | 0.38 / 0.42 | 0.39 / 0.38 |
+| 0.53–0.77 | 0.39 / 0.42 | 0.32 / 0.38 | 0.29 / 0.30 |
+| 0.77–1.0 | 0.44 / 0.34 | 0.39 / 0.30 | 0.44 / 0.34 |
+
+| System | precision mean [min, max] over 3 folds × 3 teams | recall mean [min, max] | median delay mean |
+|---|---|---|---|
+| C. Full system (IsolationForest blend) | 0.42 [0.24, 0.62] | 0.40 [0.26, 0.53] | 6.2 |
+| D. C with a tiny autoencoder instead of the IsolationForest | 0.39 [0.18, 0.58] | 0.37 [0.25, 0.50] | 6.8 |
+| E. C's candidates re-ranked by a LightGBM page model | 0.38 [0.22, 0.54] | 0.33 [0.24, 0.40] | 5.8 |
+
+Reading: on the headline split E pages at precision 0.37 vs C's 0.31 (recall 0.27 vs 0.29); E beats C on 1 of 3 folds. The tuning for D picked w = 0.0 on the headline split, which means the tune range did not reward the autoencoder score; D's differences from C there come from the re-tuned grouping gap. Neither model reaches the 0.7 precision target.
+
+E feature importance (split counts, headline model): prev_24h 120, zif_max 119, n_metrics_over3 98, top3_max 90, zae_max 90, s_mean 77, s_over_th 69, hour 69, s_max 63, min_since_prev 47, s_at_start 29, duration 25, alert_frac_60 4.
+
+ONNX export (`artifacts/`): ranker 72744 bytes, autoencoder 6986 bytes; max |ONNX Runtime − Python| = 1.4e-07 (ranker), 4.7e-07 (autoencoder). The static demo in `space/` replays 608 team-1 candidates through the ONNX ranker in the browser.
+
 ## Resume bullet (filled from the numbers above)
 
 > Built a multivariate anomaly detector for 38-metric server telemetry with a hard on-call budget of 5 pages/team/day; replayed on 28 SMD machines it reached 0.31 page precision (baseline 0.16), 4-min median detection delay at 0.29 recall, and 0.98 incident-grouping V-measure, never exceeding the budget.

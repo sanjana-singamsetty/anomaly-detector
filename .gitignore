@@ -6,3 +6,4 @@ __pycache__/
 .pytest_cache/
 results/cache/
 .scratch/
+release/_staging/

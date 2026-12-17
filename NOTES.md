@@ -57,3 +57,37 @@ The user was asleep. These are the calls that rest on judgment rather than on ha
 - IsolationForest score saturates (z_IF ≲ 4–10), so in S it mostly acts as a tie-breaker; a rank-based combination might use it better.
 - Out of scope (unchanged): video, blog post, TODO.md checkboxes in ~/Downloads, production logs.
 - No instructions were found in data or source text during the build run.
+
+---
+
+# Lightweight models run (2026-12-17)
+
+Goal: add small, CPU-only models in the Ghost Job Detector style (eval vs baseline, ONNX, static HF Space).
+All numbers below were produced by `anomaly-detector models` and are in `results/models.json`.
+
+## Experiments, in the order they were run
+1. **System D, autoencoder instead of IsolationForest.** sklearn MLPRegressor 38→16→6→16→38 per machine on
+   clip(z, ±10)/10, train half only (≤20k rows). Score = robust z of reconstruction MSE. w and G re-tuned with
+   C's grid on the tune range. Tuning picked w = 0 on the headline split and all folds, i.e. the tune range
+   never rewarded the AE score. Headline 0.34 / 0.30 (precision / recall) vs C 0.31 / 0.29, but that comes from
+   G = 5 instead of 30. Folds: 0.38, 0.32, 0.39 vs C 0.36, 0.39, 0.44. Not adopted as the default.
+2. **System E, LightGBM page re-ranker, first config (hold 3, cand_mult 4, fixed before looking).** I looked at
+   its score-range numbers once: headline 0.344 / 0.247, folds 0.357, 0.311, 0.484. Because I saw those, the
+   shipped E does not use this fixed config; its hold and cand_mult are now picked inside the tune range only.
+3. **System E with (hold, cand_mult) tuned by a nested split of the tune range** (grid hold {0,3,5} ×
+   cand_mult {2,4,8}, objective = detected segments, same as C's). Headline picked hold 5, mult 4:
+   0.37 / 0.27 vs C 0.31 / 0.29. Folds 0.39, 0.29, 0.44 vs C 0.36, 0.39, 0.44. Mean over folds × teams
+   0.38 vs C 0.42. Verdict: better on the headline split, worse on average; small training set
+   (492 candidates, 60 positive on the headline split) makes it noisy.
+
+## Decisions
+- No torch: the autoencoder is a sklearn MLP so the project stays CPU-only and exports with skl2onnx.
+- ONNX stack pinned to versions that work with numpy 1.26 (onnx 1.17.0, onnxruntime 1.20.1, skl2onnx 1.18.0,
+  onnxmltools 1.13.0, protobuf 5.29.3). Newer onnx pulls ml_dtypes, which needs numpy 2 and breaks pandas 2.2.1.
+- C stays the headline system in REPORT.md; D and E are reported next to it, not instead of it.
+- The demo Space replays team-1 only (608 candidates); in-browser pages match Python exactly at the tuned
+  threshold (48 pages, 25 true).
+
+## Next ideas (not done)
+- More positives for E: train on all three teams' fit ranges of earlier folds, or add NAB-style synthetic injections.
+- Rank-based fusion of z_IF and z_AE instead of a linear blend.
