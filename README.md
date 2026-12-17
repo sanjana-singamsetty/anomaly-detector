@@ -10,16 +10,67 @@ IsolationForest on the z-vector → score `S = w·z_IF + (1−w)·mean(top-3 |z|
 incidents (same machine, gaps ≤ G min) → pages (incident start) → hard daily cap per team →
 metrics ranked by who moved first and how far.
 
-## Quickstart
+## Installation and run guide
+
+### Requirements
+
+- Python 3.10 or newer (verified on 3.12, macOS arm64). No GPU, no torch.
+- About 1 GB of disk: 0.5 GB for the datasets, plus the environment and results.
+- Internet only for the first `download`; everything after that runs offline.
+
+### 1. Install
+
+From this folder:
 
 ```bash
-python3 -m venv --system-site-packages .venv && .venv/bin/pip install -e '.[dev]'
-.venv/bin/anomaly-detector all        # download (~0.5 GB, skipped if present) → prepare → evaluate → nab → check-labels → demo → report  (~30 s after download)
-.venv/bin/python -m pytest -q          # offline unit + synthetic end-to-end tests
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.lock.txt   # exact versions the results were verified with
+.venv/bin/pip install -e . --no-deps
+```
+
+Or, without the lock file: `.venv/bin/pip install -e '.[dev]'` (pyproject.toml keeps
+pandas < 3 and numpy < 2; pandas 3 makes two tests fail with
+`ValueError: assignment destination is read-only`).
+
+Check the install:
+
+```bash
+.venv/bin/python -m pytest -q          # offline unit + synthetic end-to-end tests: expect "12 passed"
+```
+
+### 2. Run the whole pipeline
+
+```bash
+.venv/bin/anomaly-detector all
+```
+
+This runs download (~0.5 GB, skipped if `data/raw/` is already there) → prepare → evaluate → nab →
+check-labels → demo → report. About 30 s once the data is downloaded. Then:
+
+```bash
+open reports/REPORT.md                 # macOS; on Linux: xdg-open reports/REPORT.md
 .venv/bin/python -m pytest -q -m data  # checks on the downloaded data and generated results
 ```
 
-Needs Python ≥ 3.10 with numpy, pandas, scikit-learn, scipy, matplotlib (no torch).
+### 3. Run single steps
+
+```bash
+.venv/bin/anomaly-detector download
+.venv/bin/anomaly-detector prepare --force                         # refit after changing the model
+.venv/bin/anomaly-detector evaluate --budget 3                     # try a tighter page budget
+.venv/bin/anomaly-detector demo --machine machine-1-1              # injected outage; exit code ≠ 0 if missed
+.venv/bin/anomaly-detector replay --system C --scope team --budget 5
+.venv/bin/anomaly-detector report                                  # rebuild REPORT.md from results/*.json
+```
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `ValueError: assignment destination is read-only` | pandas 3 is installed: `.venv/bin/pip install -r requirements.lock.txt` |
+| `anomaly-detector: command not found` | use `.venv/bin/anomaly-detector`, or `source .venv/bin/activate` first |
+| `.venv` copied from another folder fails | venvs only work where they were made: `rm -rf .venv` and repeat step 1 |
+| download fails or is cut off | run `.venv/bin/anomaly-detector download` again; files already complete are skipped, the rest are fetched again |
 
 ## CLI
 
